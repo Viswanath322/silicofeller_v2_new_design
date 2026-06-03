@@ -1,6 +1,7 @@
-# Deploy Flask backend on Render: https://render.com
+# Deploy Flask backend + Silicofeller frontend on Render
 # Dashboard → New → Blueprint → connect this repo (or paste this file).
 services:
+  # ── Backend (Flask / Gunicorn) ────────────────────────────────
   - type: web
     name: qbeta-backend
     runtime: python
@@ -17,3 +18,16 @@ services:
         value: "1"
       - key: QISKIT_METAL_SUPPRESS_RENAME_WARNING
         value: "1"
+
+  # ── Frontend v2 (Silicofeller / TanStack Start) ───────────────
+  - type: web
+    name: silicofeller-frontend
+    runtime: node
+    rootDir: frontendv2
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_BACKEND_URL
+        value: https://qbeta-backend.onrender.com

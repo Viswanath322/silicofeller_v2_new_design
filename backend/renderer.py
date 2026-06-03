@@ -84,8 +84,8 @@ def _apply_sem_style(fig) -> None:
 def render_design(
     design,
     title: str = "QBETA V2 — Superconducting Chip",
-    dpi: int = 180,
-    figsize: tuple = (10, 10),
+    dpi: int = 220,
+    figsize: tuple = (12, 12),
 ) -> str:
     """
     Render a Qiskit Metal DesignPlanar to a base64 PNG.
@@ -137,8 +137,8 @@ def render_schematic(
     placement,        # topology_router.PlacementResult
     freq_plan=None,   # frequency_planner.FrequencyPlan (optional)
     title: str = "QBETA V2 — Chip Schematic",
-    dpi: int = 150,
-    figsize: tuple = (10, 10),
+    dpi: int = 220,
+    figsize: tuple = (12, 12),
 ) -> str:
     """
     Render a schematic chip diagram from a PlacementResult.
